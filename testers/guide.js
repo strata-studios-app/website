@@ -7,7 +7,7 @@ const GUIDES = [
     alt: 'Strata setup: Your week. How long have you lifted, with Beginner picked, 3 days a week and 45 minutes a session.',
     why: 'TestFlight first, then the link from my email. Setup takes about a minute.',
     steps: [
-      ['Install TestFlight', 'Get the free TestFlight app from the App Store. Apple makes it.'],
+      ['Install TestFlight', 'Get the free <a href="https://apps.apple.com/us/app/testflight/id899247664">TestFlight app</a> from the App Store. Apple makes it.'],
       ['Open my link', 'Open the TestFlight link from my email on your iPhone, then tap Accept and Install.'],
       ['Open Strata', 'You must be 18 or older. Tick the box and tap Agree and continue.'],
       ['Answer a few questions', 'Your goal, how long you have lifted, the days and minutes you have. Coach builds your plan from them.']],
@@ -132,3 +132,12 @@ function render() {
 }
 q.addEventListener('input', render);
 render();
+
+/* ---------- phone: the search button jumps to the FAQ and opens the keyboard; it hides while the FAQ is on screen ---------- */
+const fab = document.getElementById('fab'), faqSec = document.getElementById('faq');
+if (fab && faqSec) {
+  fab.addEventListener('click', e => { e.preventDefault(); faqSec.scrollIntoView(); setTimeout(() => q.focus(), 350); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('hide', en.isIntersecting)), { threshold: 0.15 }).observe(faqSec);
+  }
+}

@@ -175,3 +175,55 @@ footer .dot{color:var(--accent)}
 .guide h3.gt{margin-top:10px}
 .stripe .s1{background:#D4FF3A}.stripe .s2{background:#2CA8FF}.stripe .s3{background:#3DF5D8}.stripe .s4{background:#4BFF7A}.stripe .s5{background:#FF6AD5}.stripe .s6{background:#FFD43B}.stripe .s7{background:#B69CFF}.stripe .s8{background:#F4F4F1}.stripe .s9{background:#FF2D46}.stripe .s10{background:#A9B4C4}.stripe .s11{background:#E5B54A}
 .ver .num{font-size:clamp(44px,9vw,64px)}
+
+/* ---------- Phone first (Josh, Nov 29: nearly everyone opens this from the email on an iPhone) ---------- */
+.fab{display:none}
+@media (max-width:640px){
+  body{font-size:17px}
+  section{padding-block:40px;border-top-width:1px}
+  .head{gap:10px;margin-bottom:20px}
+  h1{font-size:clamp(38px,11vw,48px)}
+  h2{font-size:clamp(28px,8vw,34px)}
+  .lede{font-size:17px}
+  .top .wrap{min-height:52px;gap:10px}
+  .mark{font-size:20px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:11px}
+  /* hero: words only; the real screen lives in Guide 1 */
+  .hero{padding-block:28px 32px}
+  .hero .phone{display:none}
+  .note{margin-top:20px;padding:16px 18px}
+  .stripe{margin-top:20px}
+  /* swipe rows: one card at a time with the next one peeking */
+  .timeline,.asks,.versions{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .timeline::-webkit-scrollbar,.asks::-webkit-scrollbar,.versions::-webkit-scrollbar,.picker::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .timeline li,.ask,.ver{scroll-snap-align:start}
+  .swipe{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);margin-top:12px}
+  .price{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+  .price div{padding:12px 10px}
+  .price b{font-size:22px}
+  .price span{font-size:12px;line-height:1.35}
+  /* walkthroughs: tabs in one swipe row, steps first, the screen after them */
+  .picker{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;margin-bottom:18px;scrollbar-width:none}
+  .picker button{flex:none}
+  .guide{display:flex;flex-direction:column;gap:18px}
+  .guide .phone{order:2;max-width:210px;border-radius:34px;padding:8px}
+  .guide .phone img{border-radius:27px}
+  .steps li{padding:12px 0}
+  .pager button{flex:1}
+  /* FAQ: big search, topics in one swipe row */
+  .search input{font-size:17px;min-height:52px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .chips button{flex:none;min-height:44px}
+  .qa summary{font-size:17px;padding:16px 0}
+  .qa .a{padding-right:8px;font-size:16px}
+  /* always-reachable search, bottom right, thumb side */
+  .fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;min-height:48px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 15px/1 var(--body);text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+  .fab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .fab.hide{opacity:0;pointer-events:none}
+  footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  footer .wrap{flex-direction:column}
+}
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){.fab{transition:opacity .2s}}
+.swipe{display:none}
+@media (max-width:640px){.swipe{display:block}}
+@media (max-width:640px){.nav a.wide{display:none}.nav{gap:0}}
