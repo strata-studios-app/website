@@ -36,8 +36,18 @@ def page(path, title, eyebrow, h1, body, desc):
 <meta name="color-scheme" content="light dark">
 <title>{html.escape(title)}</title>
 <link rel="canonical" href="https://stratastudios.app{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strata">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="https://stratastudios.app{path}">
+<meta property="og:image" content="https://stratastudios.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="strata. Train with a purpose.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 <header class="top"><a class="brand" href="/" aria-label="Strata Studios home">{CLIMB}<span class="word">strata<span class="dot">.</span></span></a></header>
@@ -66,9 +76,10 @@ def write(rel, content):
         f.write(content)
 
 
-# Clean everything but .git
+# Clean everything this script builds. Keep .git, the sources, the share card and hand-built pages (testers/).
+KEEP = {".git", ".src", "img", "testers"}
 for e in os.listdir(OUT):
-    if e != ".git":
+    if e not in KEEP:
         fp = os.path.join(OUT, e)
         shutil.rmtree(fp) if os.path.isdir(fp) else os.remove(fp)
 
