@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="author" content="Joshua Antonious">
+<meta name="description" content="The Strata tester guide: test week dates, walkthroughs and a searchable FAQ.">
+<meta name="color-scheme" content="light dark">
+<title>Strata Tester Guide</title>
+<link rel="canonical" href="https://stratastudios.app/testers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/testers/guide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#start" aria-label="Strata Tester Guide, top">
+      <svg viewBox="14 6 92 104" aria-hidden="true"><path d="M26 96 L60 64 L94 96" fill="none" stroke="var(--fg2)" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 70 L60 38 L94 70" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="19" r="9" fill="var(--fg)"/></svg>
+      <span>strata<span class="dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#timeline" class="wide">When</a>
+      <a href="#guides">Guides</a>
+      <a href="#test" class="wide">The test</a>
+      <a href="#known" class="wide">Known</a>
+      <a href="#faq">FAQ</a>
+      <a href="#ask">The ask</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Testers · Strata 1.0 · Dec 1 to 7, 2026</p>
+      <h1 class="h1gap">You're testing <span class="v">first.</span></h1>
+      <p class="lede lgap">Strata is a strength coach that lives on your iPhone. It plans every set, adjusts to the day you're actually having, and shows you what your training is building. This week, you're one of the first people to put it through real workouts.</p>
+      <div class="note">
+        <p>Thanks for jumping in and helping me. This means a lot.</p>
+        <p>The part I need you to test is the workout logger. Log at least 3 real workouts by Monday, Dec 7, at the gym, set by set. If something looks off, tell me. Blunt is better.</p>
+        <p class="sig">Josh Antonious · Founder, Strata Studios</p>
+      </div>
+      <div class="stripe" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i><i class="s7"></i><i class="s8"></i><i class="s9"></i><i class="s10"></i><i class="s11"></i></div>
+    </div>
+    <div class="phone"><img src="img/setup.jpg" alt="Strata setup: Your week. How long have you lifted, with Beginner picked, 3 days a week and 45 minutes a session."></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">01 · When</p>
+      <h2>Three dates.</h2>
+      <p class="lede">You'll hear from me before each one, with the link you need.</p>
+    </div>
+    <ol class="timeline">
+      <li class="now">
+        <p class="eyebrow">Mon · test week starts</p>
+        <span class="date">Dec 1</span>
+        <h3>Get in</h3>
+        <p>Your welcome email with the TestFlight link goes out as soon as Apple clears the test build.</p>
+      </li>
+      <li>
+        <p class="eyebrow">Mon · check-in</p>
+        <span class="date">Dec 7</span>
+        <h3>3 workouts in</h3>
+        <p>Have at least 3 real workouts logged. I email you a few quick questions.</p>
+      </li>
+      <li>
+        <p class="eyebrow">Tue · Strata 1.0</p>
+        <span class="date">Dec 15</span>
+        <h3>The real thing</h3>
+        <p>Strata 1.0 is in the App Store. I send you the link first, before I tell anyone else.</p>
+      </li>
+    </ol>
+    <p class="swipe" aria-hidden="true">Swipe for all three dates →</p>
+    <div class="price" aria-label="Membership pricing at launch">
+      <div><span>Test build</span><b>Free</b><span>Test purchases, no money moves</span></div>
+      <div><span>Yearly · founding price</span><b>$39.99</b><span>First 1,000 yearly members, after a 14-day free trial</span></div>
+      <div><span>Monthly</span><b>$9.99</b><span>After a 14-day free trial; cancel anytime</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">02 · Guided walkthroughs</p>
+      <h2>Your test week, step by step.</h2>
+      <p class="lede">Pick a guide and follow the steps. Pictures are real screens from the test build.</p>
+    </div>
+    <div class="picker" role="tablist" aria-label="Walkthroughs" id="picker"></div>
+    <div id="guide" class="guide" role="tabpanel" aria-live="polite"></div>
+    <div class="pager">
+      <button type="button" id="prev">Previous guide</button>
+      <button type="button" id="next">Next guide</button>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">03 · What this test is, and isn't</p>
+      <h2>Test the logger.</h2>
+      <p class="lede">There are hundreds of thousands of combinations in there, and I want real people hitting them.</p>
+    </div>
+    <div class="versions">
+      <div class="ver v10">
+        <p class="eyebrow">What this test is</p>
+        <span class="num">Logger</span>
+        <ul>
+          <li><b>Sets, reps and weights</b><span>Type them the way you really train</span></li>
+          <li><b>Warm-ups</b><span>They fold into one row once they're done</span></li>
+          <li><b>Last time</b><span>What you lifted last time, beside every set</span></li>
+          <li><b>Your records</b><span>New bests should show the moment you hit them</span></li>
+          <li><b>Every set saves</b><span>If one doesn't, that's exactly what I want to hear</span></li>
+        </ul>
+      </div>
+      <div class="ver v11">
+        <p class="eyebrow">What it isn't</p>
+        <span class="num">Not yet</span>
+        <ul>
+          <li><b>The finished app</b><span>Some things will look rough or change before launch</span></li>
+          <li><b>The strength comparison</b><span>How your lifts stack up against other people is off for now</span></li>
+          <li><b>A real purchase</b><span>Test purchases only, so Apple doesn't charge you</span></li>
+        </ul>
+        <p class="small">Your data stays on your phone. No account required, and I can't see your workouts. Apple shows me basics like installs and crash reports.</p>
+      </div>
+    </div>
+    <p class="swipe" aria-hidden="true">Swipe for what it isn't →</p>
+  </div>
+</section>
+
+<section id="known">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">04 · Already on the list</p>
+      <h2>We know.</h2>
+      <p class="lede">Check here before you report. These are known in this build, or already planned. Plans, not promises: the order and timing can change.</p>
+    </div>
+    <div class="known">
+      <div class="ver v10">
+        <p class="eyebrow">In this build · No need to report</p>
+        <span class="num">Known</span>
+        <ul>
+          <li><b>The weekday after a missed day</b><span>Miss a day and your next session moves up, but it can still show its old weekday. Your plan is fine.</span></li>
+          <li><b>Last time on workouts with the same name</b><span>If two workouts share a name, Last time can show numbers from the other one. What you type saves as typed.</span></li>
+          <li><b>Demos</b><span>Some exercises have a moving demo. The rest have written steps in How to do it for now.</span></li>
+          <li><b>Coach's picks</b><span>You can search and log every exercise in the library. Coach builds plans from a core set of lifts for now.</span></li>
+          <li><b>Plates</b><span>On plate-loaded moves, type the total weight. Tapping in plates comes later.</span></li>
+          <li><b>Sharing a workout</b><span>No Share button yet. It comes in the first update after launch.</span></li>
+        </ul>
+      </div>
+      <div class="ver v10">
+        <p class="eyebrow">Coming in 1.1 · The big ones</p>
+        <span class="num">1.1</span>
+        <ul>
+          <li><b>Show me how, for every lift</b><span>A real demo for every exercise. Real footage, never AI-made.</span></li>
+          <li><b>A smarter Coach</b><span>Plans from the whole library, fits moves to your experience and how they felt, and coaches your left and right sides to balance.</span></li>
+          <li><b>A plan that bends</b><span>Miss a day and it slides. Miss a week and Coach asks: pick up where you left off, restart, or change your week.</span></li>
+          <li><b>Coach's pick, your way</b><span>Add to it or tweak it before you start. Coach keeps your changes.</span></li>
+          <li><b>Lock Screen and Home Screen widgets</b><span>Today's session and your week, at a glance.</span></li>
+          <li><b>Log your gym exactly</b><span>Tap in plates, log machines by pin, and save more than one machine per exercise.</span></li>
+          <li><b>Pictures of every machine</b><span>So you know exactly which machine Strata means.</span></li>
+          <li><b>Your calendar, if you want it</b><span>Put sessions on your iPhone calendar. Off unless you turn it on.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">05 · Questions</p>
+      <h2>Search it.</h2>
+      <p class="lede">Type a word like "rest", "kilograms" or "delete". Something look wrong? Check <a href="#known">what's already on the list</a> first. Still stuck? Reply to my welcome email.</p>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <label for="q" class="eyebrow sr">Search questions</label>
+      <input id="q" type="search" placeholder="Search questions" autocomplete="off">
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Filter by topic"></div>
+    <p class="count" id="count"></p>
+    <div class="faq" id="list"></div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">06 · The ask</p>
+      <h2>Three things from you.</h2>
+    </div>
+    <div class="asks">
+      <div class="ask"><h3>Log 3 workouts</h3><p>At least 3 real workouts by Monday, Dec 7. At the gym, set by set. That's where the real feedback is.</p></div>
+      <div class="ask"><h3>Tell me straight</h3><p>Take a screenshot in Strata and tap Share Beta Feedback, or reply to my email. What you expected, and what happened instead.</p></div>
+      <div class="ask dont"><h3>Skip the review</h3><p>Please don't post an App Store review. You know me, and reviews from friends have to say so. Send your thoughts to me instead.</p></div>
+    </div>
+    <p class="swipe" aria-hidden="true">Swipe for all three →</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Strata · Tester Guide · RC1 · Updated Nov 29, 2026</span><span>Strata Studios · Train with a purpose<span class="dot">.</span></span></div>
+</footer>
+
+<a class="fab" id="fab" href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>Search questions</a>
+
+<script src="/testers/guide.js"></script>
+</body>
+</html>
