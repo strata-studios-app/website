@@ -176,6 +176,12 @@ footer .dot{color:var(--accent)}
 .stripe .s1{background:#D4FF3A}.stripe .s2{background:#2CA8FF}.stripe .s3{background:#3DF5D8}.stripe .s4{background:#4BFF7A}.stripe .s5{background:#FF6AD5}.stripe .s6{background:#FFD43B}.stripe .s7{background:#B69CFF}.stripe .s8{background:#F4F4F1}.stripe .s9{background:#FF2D46}.stripe .s10{background:#A9B4C4}.stripe .s11{background:#E5B54A}
 .ver .num{font-size:clamp(44px,9vw,64px)}
 
+/* Already on the list: two stacked lists, never a swipe row (testers scan it before reporting) */
+.known{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.known .num{color:var(--fg)}
+.head .lede a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media (max-width:860px){.known{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Phone first (Josh, Nov 29: nearly everyone opens this from the email on an iPhone) ---------- */
 .fab{display:none}
 @media (max-width:640px){
