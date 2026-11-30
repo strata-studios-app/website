@@ -35,6 +35,8 @@ The app reads only the Apple Health app data types you allow, and you can turn e
 
 We never sell your information, share it with advertisers or data brokers, use it to target ads, or use health data for marketing. The app contains no advertising or tracking software.
 
+**Do Not Track.** We don't track you over time or across other websites or apps, and we don't let anyone else do that through our app or website. Because there is no tracking to turn off, the app and the website work the same way whether or not your browser sends a Do Not Track signal.
+
 ## 4. Exporting and deleting your data
 
 You control your data because it lives on your device. You can export it from More › Privacy & security as a JSON file you save; that file contains your health information, so store it carefully. To delete everything, use More › Privacy & security › Delete all my data. Deleting the app also removes its data from this phone, but not the workouts it saved to the Apple Health app or copies in your phone's backups until those backups are replaced. Your phone's own backups (iCloud Backup or a computer) include app data under Apple's protection; the app itself does not store your data in iCloud. Because we don't hold your app data, there's nothing for us to delete on our side; we'll confirm that in writing if you ask, and delete any emails you sent us.
