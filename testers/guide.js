@@ -1,5 +1,5 @@
 /* Strata Tester Guide (RC1, Dec 1 to 7, 2026). Same structure as the Founders Guide: walkthroughs and a searchable FAQ.
-   Facts from the Command Center (config/gauge, Nov 29): tester week Dec 1 to 7, Strata 1.0 in the App Store Dec 15.
+   Facts from the Command Center (config/gauge, Nov 29): tester week Dec 1 to 7, Strata 1.0 in the App Store in mid-December.
    Menu labels checked against the app's copy catalog on main (17ab25a). */
 
 const GUIDES = [
@@ -7,11 +7,12 @@ const GUIDES = [
     alt: 'Strata setup: Your week. How long have you lifted, with Beginner picked, 3 days a week and 45 minutes a session.',
     why: 'TestFlight first, then the link from my email. Setup takes about a minute.',
     steps: [
-      ['Install TestFlight', 'Get the free <a href="https://apps.apple.com/us/app/testflight/id899247664">TestFlight app</a> from the App Store. Apple makes it.'],
-      ['Open my link', 'Open the TestFlight link from my email on your iPhone, then tap Accept and Install.'],
+      ['Install TestFlight', 'On your iPhone, get the free <a href="https://apps.apple.com/us/app/testflight/id899247664">TestFlight app</a> from the App Store. Apple makes it. If it asks about notifications and automatic updates, say yes.'],
+      ['Open my link', 'Open the TestFlight link from my email on your iPhone. Tap View in TestFlight, then Accept, then Install.'],
       ['Open Strata', 'You must be 18 or older. Tick the box and tap Agree and continue.'],
-      ['Answer a few questions', 'Your goal, how long you have lifted, the days and minutes you have. Coach builds your plan from them.']],
-    tip: 'Nothing in the test build charges you. Any purchase screen is Apple\'s test version, and no money moves.' },
+      ['Answer a few questions', 'Your goal, how long you have lifted, the days and minutes you have. Coach builds your plan from them. The Health app and Face ID are optional. Allow or Don\'t Allow both work.'],
+      ['Start the free trial', 'The last step is the membership. Pick a plan, tick the box, tap Start 14-day free trial and confirm on Apple\'s sheet. It\'s a test purchase.']],
+    tip: 'Strata\'s screens show launch prices and dates. In the test build every purchase is a test purchase, and Apple doesn\'t charge you.' },
   { id: 'log', t: 'Log a workout', min: '2 min', img: null, alt: '',
     why: 'This is the part I need you to test. Log the way you really train, at the gym, set by set.',
     steps: [
@@ -24,24 +25,28 @@ const GUIDES = [
     why: 'Screenshots go straight to me through TestFlight, with a note.',
     steps: [
       ['Take a screenshot', 'Press the side button and volume up while you are in Strata.'],
-      ['Tap Share Beta Feedback', 'TestFlight offers it on the screenshot preview.'],
-      ['Add a note', 'What you expected, and what happened instead. Then tap Submit.']],
-    tip: 'Rather talk it through? Reply to my welcome email.' },
+      ['Tap Share Beta Feedback', 'Tap the preview in the corner, then Share Beta Feedback. Or open TestFlight, tap Strata, then Send Beta Feedback.'],
+      ['Add a note', 'Start with your first name, then what you expected and what happened instead. Tap Submit.']],
+    tip: 'Rather talk it through? Reply to my welcome email. A screenshot you send comes with basic phone details, like the model and iOS version.' },
   { id: 'update', t: 'Get a new build', min: '1 min', img: null, alt: '',
     why: 'Fixes come during the week. Updating keeps every workout.',
     steps: [
-      ['Open TestFlight', 'You will see Update next to Strata when a new build is ready.'],
+      ['Open TestFlight', 'You will see Update next to Strata when a new build is ready. With automatic updates on, new builds install on their own.'],
       ['Tap Update', 'It installs over the old one. Your workouts, records and settings stay.']],
     tip: 'Never delete the app to get a new build. Deleting it erases your workouts.' }
 ];
 
 const FAQ = [
   ['Getting in', 'What is TestFlight?', 'Apple\'s free app for trying apps before they are in the App Store. Install TestFlight from the App Store, then open the link from my email. Test builds expire after 90 days, so switch to the App Store version once it is out.'],
-  ['Getting in', 'When does the test start?', 'Test week runs Monday Dec 1 to Monday Dec 7. Your welcome email with the TestFlight link goes out as soon as Apple clears the test build.'],
+  ['Getting in', 'When does the test start?', 'Tuesday, Dec 1 to Monday, Dec 7. Your invite with the TestFlight link goes out as soon as Apple clears the test build.'],
+  ['Getting in', 'I opened the link on my computer.', 'Open my invite email on your iPhone and tap the link there. Reading it on a computer? Point your iPhone camera at the code in the email.'],
+  ['Getting in', 'TestFlight is empty.', 'That\'s expected until you open the link from my invite email on your iPhone. Then tap View in TestFlight, then Accept, then Install.'],
+  ['Getting in', 'Strata needs a newer iOS.', 'Strata needs iOS 18 or later. Update your iPhone in Settings › General › Software Update, then open the link again.'],
+  ['Getting in', 'Can I use my work phone?', 'Work phones can block TestFlight. Use your own iPhone.'],
   ['Getting in', 'Is it iPhone only?', 'Yes. Strata is for iPhone.'],
   ['Getting in', 'Do I need an account?', 'No, on purpose. There is no sign-up and no login. Your training stays on your iPhone. Setup asks for a first name, and you can skip it.'],
   ['Getting in', 'Who can use Strata?', 'Adults 18 and older.'],
-  ['Getting in', 'How do I switch to the App Store version?', 'Strata 1.0 is in the App Store on Dec 15, and I send you the link first. Before you switch, save a copy of your workouts: More › Privacy & security › Export my data. I will send the exact steps with the link.'],
+  ['Getting in', 'How do I switch to the App Store version?', 'Strata 1.0 comes to the App Store in mid-December, and I send you the link first. Before you switch, save a copy of your workouts: More › Privacy & security › Export my data. Your test membership doesn\'t carry over; I\'ll send the exact steps with the link.'],
   ['The test', 'What am I testing?', 'The workout logger: sets, reps, weights, warm-ups, your records and what you lifted last time. There are hundreds of thousands of combinations in there, and I want real people hitting them. If a number looks wrong or a set does not save, that is exactly what I want to hear.'],
   ['The test', 'How many workouts do you need?', 'At least 3 real workouts by Monday, Dec 7. Log them at the gym while you train, set by set. That is where the real feedback is.'],
   ['The test', 'What is not in this build?', 'It is not the finished app, so some things will look rough or change before launch. The strength comparison (how your lifts stack up against other people) is turned off for now.'],
@@ -49,24 +54,28 @@ const FAQ = [
   ['The test', 'What happens on Dec 7?', 'I email you a few quick questions about how it went. Five minutes, tops.'],
   ['Using it', 'How do I log a set?', 'Tap the reps or the weight on a set and type it on the number pad. Tap Done on the set, or rate the effort 1 to 10, and the set ticks. The Last column shows what you did last time.'],
   ['Using it', 'How does the rest timer work?', 'It starts when you finish a set. Turn on Rest timer on the Lock Screen in More › Reminders and you can put your phone down.'],
-  ['Using it', 'How do I swap an exercise?', 'In a workout, tap the swap icon beside the exercise and pick a different one.'],
+  ['Using it', 'How do I swap an exercise?', 'In a workout, tap the two-arrow button beside the exercise\'s name, or tap ••• › Swap exercise, and pick a different one.'],
+  ['Using it', 'Where is Short on time?', 'In a workout, tap ••• at the top, then Short on time. You can undo it right after. It\'s not Quick workout on the Workout tab.'],
   ['Using it', 'What is Quick workout?', 'On the Workout tab, Quick workout has Coach build a session right now from the muscles that are fresh. It is off your plan, so your plan stays where it is.'],
   ['Using it', 'Can I log in kilograms?', 'Yes. More › Profile & units. Every screen and every number follows.'],
   ['Using it', 'I forgot to log a workout. Can I add it?', 'Yes. Open the calendar on the Workout tab, pick the day and add it.'],
   ['Using it', 'I am traveling. What do I do?', 'When you start a workout, pick Travel gym as where you are training. Away for a few days? Open the calendar and tap Mark days away so your plan waits for you.'],
   ['Using it', 'Can I change the app\'s color?', 'Yes. More › Theme.'],
-  ['Privacy', 'Where does my data go?', 'Nowhere. Your training stays on your phone. No account required, no ads and no tracking. Because it is a test build, Apple does show me basics like installs and crash reports.'],
+  ['Privacy', 'Where does my data go?', 'It stays on your phone. No account required, no ads and no tracking. Because it is a test build, Apple does show me basics like installs and crash reports.'],
   ['Privacy', 'Do I have to connect the Health app?', 'No. It is optional. If you turn it on, Strata reads things like sleep and steps on your phone to shape Coach\'s calls. Nothing leaves your phone.'],
+  ['Privacy', 'Do I have to allow the Health app or notifications?', 'No. Both are optional. Allow or Don\'t Allow both work.'],
   ['Privacy', 'Can I lock Strata with Face ID?', 'Yes. More › Privacy & security.'],
   ['Privacy', 'What happens if I delete the app?', 'Deleting Strata erases your workouts from that phone, because they never leave it. Do not delete it to get a new build: open TestFlight and tap Update instead.'],
   ['Privacy', 'How do I start over with a fresh setup?', 'Only if I ask you to, or you want to see setup again.<ol><li><b>Save your workouts.</b> More › Privacy & security › Export my data. Save the file to Files.</li><li><b>Delete the app.</b> Press and hold the Strata icon, tap Remove App, then Delete App, then Delete.</li><li><b>Install it again.</b> Open TestFlight, tap Strata, then Install.</li><li><b>Your membership.</b> It belongs to your Apple Account. If Strata asks you to subscribe, tap Restore purchases.</li><li><b>Bring your workouts back.</b> More › Privacy & security › Restore from a Strata export, and pick the file you saved.</li></ol>'],
   ['Membership', 'Does the test cost anything?', 'No. Purchases in a test build are test purchases, so Apple does not charge you.'],
+  ['Membership', 'Strata is asking me to pay.', 'That\'s the membership step at the end of setup. Pick a plan, tick the box, tap Start 14-day free trial and confirm on Apple\'s sheet. It\'s a test purchase, so Apple doesn\'t charge you.'],
+  ['Membership', 'My membership says it ended.', 'Test memberships renew quickly and stop after a few renewals. If Strata says your trial or membership has ended, subscribe again. It\'s still a test purchase.'],
   ['Membership', 'What will Strata cost?', 'At launch: a 14-day free trial, then $39.99 a year at the founding price (the first 1,000 yearly members, and it stays while your membership renews), or $9.99 a month. Apple runs billing.'],
   ['Known', 'My next session shows the wrong weekday.', 'Known. Miss a day and your next session moves up, but it can still show its old weekday. Your plan is fine. The fix is in 1.1.'],
   ['Known', 'Last time shows numbers I didn\'t lift.', 'Known when two workouts share a name: Last time can show the other one. What you type saves as typed. If you see it on a workout with a name all its own, report it.'],
   ['Known', 'Why doesn\'t every exercise have a demo?', 'Some exercises have a moving demo and the rest have written steps in How to do it. Every exercise gets a real demo in 1.1.'],
   ['Known', 'Is this already known?', 'Check Already on the list on this page. If it is not there, report it.'],
-  ['Feedback', 'How do I report a bug?', 'Take a screenshot while you are in Strata, tap Share Beta Feedback, and add a note: what you expected and what happened instead. Or reply to my welcome email.'],
+  ['Feedback', 'How do I report a bug?', 'Take a screenshot while you are in Strata, tap the preview, then Share Beta Feedback. Start your note with your first name, then what you expected and what happened instead. Or reply to my welcome email.'],
   ['Feedback', 'Should I leave an App Store review?', 'Please don\'t. You know me, and reviews from friends have to say so. Send your thoughts to me directly; it helps more.'],
   ['Safety', 'Is Strata medical advice?', 'No. Strata is a fitness app. Talk to a doctor before starting any exercise program, use weights you can control, and stop if something hurts.'],
   ['Safety', 'I\'m hurt or in pain. Can Strata help?', 'Strata does not treat injuries or pain. See a doctor or physical therapist.']
