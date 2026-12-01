@@ -1,4 +1,4 @@
-**Version 1.0.** Effective November 9, 2026.
+**Version 1.1.** Effective December 1, 2026.
 
 These Terms are an agreement between you and Strata Studios LLC, an Oklahoma limited liability company ("Strata Studios," "we," "us"). They cover the Strata app, our website at stratastudios.app and any related services (together, the "Service"). You accept these Terms by checking the box and tapping Agree and continue in the app. If you don't agree, don't use the Service.
 
@@ -14,15 +14,15 @@ Consult a physician before starting any exercise program, especially if you are 
 
 The Service does not provide guidance for pain, injuries or medical conditions. If you tell the Service about one, it will suggest you see a qualified professional.
 
-Readiness scores, sleep and heart rate variability readings, estimated maxes and body composition summaries are estimates for training. They can be wrong, and they depend on the Apple Health app and third-party devices we don't control.
+Readiness scores, sleep and heart rate variability readings, estimated maxes, strength comparisons and body composition summaries are estimates for training. Strength comparisons compare your logged lifts with published powerlifting results and are not a measure of whether it is safe for you to attempt any weight. They can be wrong, and they depend on the Apple Health app and third-party devices we don't control.
 
-The Service is not an emergency or crisis service and no one monitors what you enter. If you're in crisis or thinking about harming yourself, call or text 988 (the Suicide & Crisis Lifeline) or call 911. Those resources are shown for convenience only.
+The Service is not an emergency or crisis service, and no one monitors what you enter, including what you type in search. If a search suggests you may be in crisis, the app may show crisis resources, but it does not contact anyone for you. If you're in crisis or thinking about harming yourself, call or text 988 (the Suicide & Crisis Lifeline) or call 911. Those resources are shown for convenience only.
 
 ## 3. Assumption of Risk and Release
 
 Strength training and other exercise carry inherent risks, including muscle strains, joint injuries, equipment accidents and, rarely, serious injury or death. You choose your exercises, weights, repetitions, rest and effort, and you are responsible for using proper form, safe equipment and a spotter when appropriate. **You voluntarily assume all risks of the activities you perform, whether or not the Service suggested them, to the fullest extent permitted by law.**
 
-**Release.** To the fullest extent permitted by law, you release Strata Studios LLC, its members, managers, employees and contractors, and Joshua Antonious as publisher of the app on the App Store (together, the "Strata Parties"), from claims for injury, illness, death or property damage arising from exercise you perform while using the Service, including claims based on ordinary negligence in the Service's workout plans, load and repetition suggestions, readiness guidance, exercise demonstrations or form cues. This release does not cover fraud, willful injury, willful misconduct, gross negligence, violation of law or anything else the law doesn't allow us to release. Some states (including Virginia, Montana and Louisiana) don't allow these releases for personal injury; there, this paragraph applies only as far as their law permits.
+**Release.** To the fullest extent permitted by law, you release Strata Studios LLC, its members, managers, employees and contractors, and Joshua Antonious as publisher of the app on the App Store (together, the "Strata Parties"), from claims for injury, illness, death or property damage arising from exercise you perform while using the Service, including claims based on ordinary negligence in the Service's workout plans, load and repetition suggestions, Coach adjustments, readiness guidance, strength comparisons, exercise demonstrations or form cues. This release does not cover fraud, willful injury, willful misconduct, gross negligence, violation of law or anything else the law doesn't allow us to release. Some states (including Virginia, Montana and Louisiana) don't allow these releases for personal injury; there, this paragraph applies only as far as their law permits.
 
 You are responsible for choosing weights you can control, using equipment as its maker intends, using a spotter or safety arms for heavy barbell work, and training in a safe space.
 
@@ -37,7 +37,7 @@ The app is free to download. Using it requires a paid membership ("Membership"),
 - **Billing:** Memberships are sold and billed by Apple through the App Store, not by us, under Apple's terms. Prices, taxes and currencies are shown before you buy.
 - **Free trial:** You start the trial on the app store's purchase screen. It is free for 14 days. When it ends, the app store charges the Membership price you chose unless you cancel at least 24 hours before the trial ends. The purchase screen shows the date of the first charge. We send a reminder at least 3 days before a trial ends if you allow notifications.
 - **Automatic renewal:** Your Membership renews automatically at the end of each period (monthly or yearly) at the price you agreed to, until you cancel. Before you subscribe, the app shows the price, the billing period, the trial length and the first-charge date, and asks you to confirm that you understand the Membership renews automatically. We keep a record of that confirmation on your device.
-- **Founding price:** The founding price is offered to the first 1,000 members who join the yearly plan. If you join the yearly plan at the founding price, that price stays the same for as long as your yearly Membership renews without a break. If it lapses and you rejoin, the price then in effect applies.
+- **Founding price:** The founding price is offered to the first 1,000 members whose first paid yearly charge is at the founding price. A free trial alone does not count as joining. If you join the yearly plan at the founding price, that price stays the same for as long as your yearly Membership renews without a break. If it lapses and you rejoin, the price then in effect applies.
 - **Price changes:** If we ever raise the price of an active Membership, the app store notifies you in advance and, where required, asks for your consent. You can cancel before the new price applies.
 - **Reminders:** For yearly Memberships we remind you before each renewal, and for monthly Memberships at least once a year, in the app and by notification if you allow them.
 - **Cancel:** Cancel anytime on your iPhone in Settings › your name › Subscriptions, or from Membership in the app, which opens that screen. Deleting the app does not cancel a Membership. After you cancel, you keep access until the end of the period you paid for.
@@ -68,7 +68,7 @@ We may change, suspend or end features. We may update these Terms. If a change i
 
 ## 11. Disclaimer of warranties
 
-THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE." TO THE FULLEST EXTENT PERMITTED BY LAW, THE STRATA PARTIES DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. ESTIMATES (SUCH AS ESTIMATED MAXES, VOLUME, READINESS AND BODY COMPOSITION SUMMARIES) MAY BE INACCURATE.
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE." TO THE FULLEST EXTENT PERMITTED BY LAW, THE STRATA PARTIES DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. ESTIMATES (SUCH AS ESTIMATED MAXES, VOLUME, READINESS, STRENGTH COMPARISONS AND BODY COMPOSITION SUMMARIES) MAY BE INACCURATE.
 
 ## 12. Limitation of liability
 
@@ -82,9 +82,13 @@ You agree to indemnify and hold harmless the Strata Parties from third-party cla
 
 These Terms are governed by Oklahoma law and the Federal Arbitration Act, without regard to conflict-of-law rules.
 
-**Informal resolution first.** Before filing any claim, you and we each agree to send a written description of the dispute (to legal@stratastudios.app for us) and to try to resolve it informally for 60 days. Time limits for bringing a claim are paused while we try to resolve it this way.
+**Informal resolution first.** Before filing any claim, you and we each agree to send a written description of the dispute (to legal@stratastudios.app for us) and to try to resolve it informally for 60 days. The notice must include the name, email address and phone number of the person with the claim, a description of the claim, and the relief requested, and it must be signed by that person (and by their lawyer, if they have one). A notice sent for a group of people does not count as notice for any of them. Time limits for bringing a claim are paused while we try to resolve it this way.
 
-**Arbitration Agreement.** If it isn't resolved, you and we agree to resolve it by binding individual arbitration administered by the American Arbitration Association under its Consumer Arbitration Rules (and its mass-arbitration procedures if 25 or more similar claims are filed), not in court. We pay the arbitration fees beyond your filing fee. The arbitrator may award the same individual relief a court could.
+**Arbitration Agreement.** If it isn't resolved, you and we agree to resolve it by binding individual arbitration administered by the American Arbitration Association under its Consumer Arbitration Rules (and its mass-arbitration procedures if 25 or more similar claims are filed), not in court. We pay the arbitration fees beyond your filing fee. We will pay our share of any AAA fees within 30 days after the AAA sends its invoice. If you win, we will reimburse your filing fee. The arbitrator may award the same individual relief a court could.
+
+**Frivolous claims.** Each side pays its own lawyers' fees unless the law provides otherwise. The arbitrator may order either side, you or us, to pay the other's reasonable lawyers' fees and costs if the arbitrator finds that a claim, defense or filing was frivolous or brought for an improper purpose, applying the standard in Federal Rule of Civil Procedure 11(b).
+
+**Coordinated cases.** If 25 or more similar claims are brought against us by the same or coordinated lawyers: (a) the claimants' lawyers and we will each choose 10 cases to go forward first, each decided individually by its own arbitrator; (b) the other cases are not filed with the AAA until those 20 cases are decided, and then we will mediate the rest in good faith for 30 days, with Strata Studios paying the mediator; (c) cases that do not settle then go forward in groups of up to 100, each decided individually; (d) the result in one case does not bind any other claimant, and every claimant keeps the right to present their own claim and evidence; and (e) each claimant's time limits are paused from the date they send their notice until their case is filed. A court may enforce this paragraph.
 
 **Exceptions.** Either of us may bring an individual claim in small-claims court in the county where you live or in Oklahoma County, Oklahoma, and either of us may go to court over intellectual property. A request for public injunctive relief (where the law allows one, such as in California) goes to court and waits until the arbitration ends.
 
