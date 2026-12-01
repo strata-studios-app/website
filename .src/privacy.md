@@ -1,4 +1,4 @@
-**Version 1.1.** Effective November 16, 2026. Version 1.1 adds the profile details you can choose to add (Section 1), how the app uses your birth year (Section 6), and clearer wording about the strength comparison and sign-ups.
+**Version 1.2.** Effective December 1, 2026. Version 1.2 adds our Do Not Track statement (Section 3). Version 1.1 added the profile details you can choose to add (Section 1), how the app uses your birth year (Section 6), and clearer wording about the strength comparison and sign-ups.
 
 **The short version: your workout, body and health information stays on your phone. We don't collect it, sell it, share it or use it for ads. We can't see it.**
 
@@ -34,6 +34,8 @@ The app reads only the Apple Health app data types you allow, and you can turn e
 ## 3. What we never do
 
 We never sell your information, share it with advertisers or data brokers, use it to target ads, or use health data for marketing. The app contains no advertising or tracking software.
+
+We don't track you over time or across other websites or apps, and we don't let anyone else do that through our app or website. Because there is no tracking to turn off, the app and the website work the same way whether or not your browser sends a Do Not Track signal.
 
 ## 4. Exporting and deleting your data
 

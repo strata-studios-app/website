@@ -1,4 +1,4 @@
-**Version 1.1.** Effective November 16, 2026. This policy is written for the Washington My Health My Data Act, Nevada SB 370 and Connecticut's consumer health data rules, and we apply it to everyone who uses Strata. Version 1.1 adds the body weight you enter, the profile details you can choose to add, and the strength comparison.
+**Version 1.2.** Effective December 1, 2026. This policy is written for the Washington My Health My Data Act, Nevada SB 370 and Connecticut's consumer health data rules, and we apply it to everyone who uses Strata. Version 1.2 adds the Connecticut Attorney General to the appeals section (Section 6). Version 1.1 added the body weight you enter, the profile details you can choose to add, and the strength comparison.
 
 ## 1. Consumer health data the app processes
 
@@ -29,7 +29,7 @@ None. We don't share consumer health data with any third party or affiliate, and
 
 ## 6. Your rights
 
-You can see, export and delete this data in the app at any time (More › Privacy & security). You can also email privacy@stratastudios.app to ask about your rights, to confirm deletion of any email you sent, or to appeal a decision. You can correct your information at any time by editing it in the app. We respond within 45 days and never require you to create an account. If we deny your appeal, we'll tell you how to contact the Washington Attorney General (atg.wa.gov) or the Nevada Attorney General (ag.nv.gov).
+You can see, export and delete this data in the app at any time (More › Privacy & security). You can also email privacy@stratastudios.app to ask about your rights, to confirm deletion of any email you sent, or to appeal a decision. You can correct your information at any time by editing it in the app. We respond within 45 days and never require you to create an account. We answer appeals in writing within 60 days and explain our reasons. If we deny your appeal, we'll tell you how to contact the Washington Attorney General (atg.wa.gov), the Nevada Attorney General (ag.nv.gov) or the Connecticut Attorney General (portal.ct.gov/ag).
 
 ## 7. Changes and tracking
 
