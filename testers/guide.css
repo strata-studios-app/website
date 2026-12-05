@@ -57,6 +57,10 @@ section:first-of-type{border-top:0}
 .hero h1 .v{background:var(--volt);color:var(--on-volt);padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .note{margin-top:28px;padding:22px 24px;border-left:3px solid var(--rule);background:var(--surface);border-radius:0 16px 16px 0;max-width:60ch}
 .note p+p{margin-top:12px}
+.newnote{margin-top:16px;padding:18px 24px;background:var(--say);border-radius:16px;max-width:60ch}
+.newnote ul{list-style:none;margin:10px 0 0;padding:0}
+.newnote li{padding:7px 0;border-top:1px solid var(--line)}
+.newnote li:first-child{border-top:0}
 .note .sig{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);margin-top:16px}
 .stripe{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:28px;max-width:320px}
 .stripe i{flex:1}
