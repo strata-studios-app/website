@@ -1,4 +1,4 @@
-/* Strata Tester Guide (RC1, Dec 1 to 7, 2026). Same structure as the Founders Guide: walkthroughs and a searchable FAQ.
+/* Strata Tester Guide (Dec 1 to 7, 2026). Same structure as the Founders Guide: walkthroughs and a searchable FAQ.
    Facts from the Command Center (config/gauge, Nov 29): tester week Dec 1 to 7, Strata 1.0 in the App Store in mid-December.
    Menu labels checked against the app's copy catalog on main (17ab25a). */
 
@@ -29,7 +29,7 @@ const GUIDES = [
       ['Add a note', 'Start with your first name, then what you expected and what happened instead. Tap Submit.']],
     tip: 'Rather talk it through? Reply to my welcome email. A screenshot you send comes with basic phone details, like the model and iOS version.' },
   { id: 'update', t: 'Get a new build', min: '1 min', img: null, alt: '',
-    why: 'Fixes come during the week. Updating keeps every workout.',
+    why: 'New builds come during the week. Updating keeps every workout.',
     steps: [
       ['Open TestFlight', 'You will see Update next to Strata when a new build is ready. With automatic updates on, new builds install on their own.'],
       ['Tap Update', 'It installs over the old one. Your workouts, records and settings stay.']],
@@ -72,7 +72,7 @@ const FAQ = [
   ['Membership', 'My trial says 1 day left. Will I be charged?', 'No. Apple runs test memberships on a fast clock, so the trial shows about a day and then renews daily for about a week. Every purchase in the test build is a test purchase, and Apple doesn\'t charge you.'],
   ['Membership', 'My membership says it ended.', 'That\'s the fast clock running out: after about a week of daily renewals, Apple stops renewing test memberships. Subscribe again; it\'s still a test purchase.'],
   ['Membership', 'What will Strata cost?', 'At launch: a 14-day free trial, then $39.99 a year at the founding price (the first 1,000 yearly members, and it stays while your membership renews), or $9.99 a month. Apple runs billing.'],
-  ['Known', 'My next session shows the wrong weekday.', 'Known. Miss a day and your next session moves up, but it can still show its old weekday. Your plan is fine. The fix is in 1.1.'],
+  ['Known', 'My next session shows the wrong weekday.', 'Known. Miss a day and your next session moves up, but it can still show its old weekday. Your plan is fine. It's planned for 1.1.'],
   ['Known', 'Last time shows numbers I didn\'t lift.', 'Known when two workouts share a name: Last time can show the other one. What you type saves as typed. If you see it on a workout with a name all its own, report it.'],
   ['Known', 'Why doesn\'t every exercise have a demo?', 'Some exercises have a moving demo and the rest have written steps in How to do it. Every exercise gets a real demo in 1.1.'],
   ['Known', 'Is this already known?', 'Check Already on the list on this page. If it is not there, report it.'],
