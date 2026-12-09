@@ -1,0 +1,104 @@
+@import url("/hero/hero-still.css?v=1") (prefers-reduced-motion: reduce);
+/* Home hero: the launch spine as kinetic type over real Strata screens. Ink stage in both color schemes
+   (it is the film's surface, so the Volt period stays true); the page around it follows the site tokens. */
+.hero{max-width:1232px;margin:8px auto 0;padding:0 16px;container:hero/inline-size}
+.hero-stage{position:relative;overflow:hidden;background:#0B0B0D;color:#F4F6FB;aspect-ratio:9/15;
+  container-type:inline-size;border-radius:20px;isolation:isolate}
+@supports (corner-shape:superellipse(1.71)){.hero-stage{border-radius:calc(20px * 1.528);corner-shape:superellipse(1.71)}}
+
+/* Type: Archivo 900, hand-set breaks, one Volt moment per line */
+.h-type{position:absolute;left:7cqw;right:7cqw;top:10cqw;z-index:3}
+.h-ln{margin:0;font-weight:900;font-size:8.6cqw;line-height:1.04;letter-spacing:-.025em;color:#F4F6FB}
+.h-ln+.h-ln{margin-top:.18em}
+.h-ln .v,.h-dot{color:#D4FF3A}
+.h-l3{position:absolute;left:0;right:0;top:0;margin:0!important}
+.h-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.h-t{display:block}
+
+/* Phone: frame drawn in CSS, real captures inside */
+.h-view{position:absolute;left:0;right:0;top:36cqw;bottom:0;overflow:hidden;z-index:2;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7cqw);mask-image:linear-gradient(to bottom,transparent 0,#000 7cqw)}
+.h-phone{position:absolute;left:21cqw;top:8cqw;width:58cqw;aspect-ratio:584/1236;z-index:2;
+  transform-origin:50% 60%;will-change:transform,opacity}
+.h-body{position:absolute;inset:0;border-radius:14.73%/6.96%;padding:2.4% 2.4% 2.7%;
+  background:linear-gradient(160deg,#4a4b50,#2a2b2f 30%,#1d1e21 70%,#3a3b40);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.h-scr{position:relative;width:100%;aspect-ratio:1170/2532;overflow:hidden;background:#0B0B0D;border-radius:12.7%/5.87%}
+@supports (corner-shape:superellipse(1.71)){
+  .h-body{border-radius:calc(14.73% * 1.528)/calc(6.96% * 1.528);corner-shape:superellipse(1.71)}
+  .h-scr{border-radius:calc(12.7% * 1.528)/calc(5.87% * 1.528);corner-shape:superellipse(1.71)}}
+.h-isl{position:absolute;left:35.6%;width:28.8%;top:2.9%;height:0;padding-bottom:8.3%;margin-top:0;z-index:5;
+  background:#000;border-radius:999px}
+.h-isl{top:1.34%}
+.h-slot{position:absolute;inset:0;visibility:hidden}
+.h-slot.on{visibility:visible}
+.h-cam{position:absolute;inset:0;transform-origin:0 0}
+.h-cam img,.h-cam video{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.h-cam .h-b{opacity:0}
+.h-patch,.h-lift{position:absolute;overflow:hidden}
+.h-patch img,.h-lift img{position:absolute;max-width:none}
+.h-lift{overflow:visible}
+.h-lift .h-hole{position:absolute;inset:0}
+.h-lift .h-up{position:absolute;inset:0;overflow:hidden;box-shadow:0 18px 26px -14px rgba(0,0,0,.75)}
+.h-cover{position:absolute;transform-origin:100% 50%}
+
+/* Lockup: Climb, strata. with a Volt period, TRAIN WITH A PURPOSE. at the wordmark's width */
+.h-lock{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);display:flex;flex-direction:column;align-items:center;z-index:4}
+.h-climb{width:15cqw;height:auto;overflow:visible;fill:none;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.h-climb .lo{stroke:#4A5262}.h-climb .up{stroke:#D4FF3A}.h-climb .pt{fill:#FFFFFF;stroke:none}
+.h-wm{margin:4.4cqw 0 0;font-weight:900;font-size:19cqw;line-height:.9;letter-spacing:-.035em;color:#F4F6FB}
+.h-wm .h-dot{display:inline-block;transform-origin:50% 80%}
+.h-tag{margin:3.6cqw 0 0;font-weight:600;font-size:3.1cqw;letter-spacing:.42em;text-transform:uppercase;color:#A6ADC0;
+  white-space:nowrap;margin-right:-.42em}
+.h-mask{overflow:hidden;display:block;padding:0 .1em .1em}
+.h-floor{position:absolute;left:0;right:0;bottom:0;height:14cqw;display:flex;flex-direction:column;z-index:1;overflow:hidden}
+.h-floor i{flex:1;display:block}
+.h-floor b{position:absolute;inset:0 auto 0 0;width:60%;background:linear-gradient(90deg,transparent,rgba(166,173,192,.07),transparent)}
+.h-floor i:nth-child(1){background:#0F0F12}.h-floor i:nth-child(2){background:#131317}
+.h-floor i:nth-child(3){background:#17171C}.h-floor i:nth-child(4){background:#1B1B21}
+
+/* Pause control (WCAG 2.2.2): only when the motion runs */
+.h-pause{position:absolute;right:3cqw;top:3cqw;z-index:6;width:44px;height:44px;border:0;padding:0;border-radius:999px;
+  background:rgba(244,246,251,.10);color:#A6ADC0;cursor:pointer;display:none;align-items:center;justify-content:center}
+.h-pause svg{width:16px;height:16px;fill:currentColor}
+.h-pause:hover{background:rgba(244,246,251,.16);color:#F4F6FB}
+.h-pause:focus-visible{outline:2px solid #D4FF3A;outline-offset:3px}
+.h-pause .h-play{display:none}
+.hero-stage.paused .h-pause .h-play{display:block}.hero-stage.paused .h-pause .h-pz{display:none}
+.hero-stage.run .h-pause{display:flex}
+
+.h-cta{margin:18px 0 0;font-size:20px;line-height:1.3}
+.h-cta a{font-weight:800}
+
+/* Before the script runs: the loop's first frame, line one on Ink. Reduce Motion and no script get
+   hero-still.css instead (imported below for Reduce Motion, linked in a noscript for no script). */
+:where(.hero-stage:not(.run)) :where(.h-view,.h-floor){visibility:hidden}
+:where(.hero-stage:not(.run)) :where(.h-l2,.h-l3,.h-lock){opacity:0}
+
+@container hero (min-width:700px){
+  .hero-stage{aspect-ratio:16/9}
+  .h-type{left:7cqw;right:auto;width:46cqw;top:17cqw}
+  .h-ln{font-size:4.8cqw}
+  .h-view{left:44cqw;top:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6cqw);mask-image:linear-gradient(to right,transparent 0,#000 6cqw)}
+  .h-phone{left:19cqw;top:3.4cqw;width:23.6cqw}
+  .h-climb{width:6.4cqw}
+  .h-wm{margin-top:1.9cqw;font-size:8.2cqw}
+  .h-tag{margin-top:1.6cqw;font-size:1.35cqw}
+  .h-floor{height:6.5cqw}
+  .h-pause{right:1.6cqw;top:1.6cqw}
+}
+/* Recording mode: the stage fills a 1080 x 1920 or 1920 x 1080 frame */
+html.h-rec,html.h-rec body{margin:0;background:#0B0B0D;overflow:hidden}
+html.h-rec body>*:not(.hero){display:none!important}
+html.h-rec .hero{position:fixed;inset:0;max-width:none;margin:0;padding:0}
+html.h-rec .hero-stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+html.h-rec .h-cta,html.h-rec .h-pause{display:none!important}
+/* a 9:16 recording uses the phone layout, at 1080 wide */
+html.h-rec.h-tall .h-type{left:7cqw;right:7cqw;width:auto;top:16cqw}
+html.h-rec.h-tall .h-ln{font-size:8.6cqw}
+html.h-rec.h-tall .h-view{left:0;top:44cqw;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7cqw);mask-image:linear-gradient(to bottom,transparent 0,#000 7cqw)}
+html.h-rec.h-tall .h-phone{top:8cqw;left:20cqw;width:60cqw}
+html.h-rec.h-tall .h-climb{width:15cqw}
+html.h-rec.h-tall .h-wm{margin-top:4.4cqw;font-size:19cqw}
+html.h-rec.h-tall .h-tag{margin-top:3.6cqw;font-size:3.1cqw}
+html.h-rec.h-tall .h-floor{height:14cqw}

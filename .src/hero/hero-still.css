@@ -1,0 +1,20 @@
+/* Strata home hero, still composition: Reduce Motion and no script. All four lines and one real screen,
+   nothing moves. */
+.hero-stage:not(.run) :is(.h-l2,.h-l3,.h-view,.h-lock){visibility:visible;opacity:1}
+.hero-stage:not(.run) .h-floor,.hero-stage:not(.run) .h-wm,.hero-stage:not(.run) .h-pause{display:none}
+.hero-stage:not(.run) .h-l3{display:block;position:static;margin-top:.9em!important;font-size:4.4cqw;color:#A6ADC0}
+.hero-stage:not(.run) .h-l3 .v{color:#A6ADC0}
+.hero-stage:not(.run) .h-lock{top:57cqw;bottom:auto;left:7cqw;right:auto;transform:none;flex-direction:row;align-items:center}
+.hero-stage:not(.run) .h-climb{width:4.6cqw}
+.hero-stage:not(.run) .h-tag{margin:0 0 0 3cqw;font-size:2.6cqw;letter-spacing:.3em}
+.hero-stage:not(.run) .h-view{top:62cqw}
+.hero-stage:not(.run) .h-phone{top:4cqw}
+.hero-stage:not(.run) .h-s1{visibility:visible}
+@container hero (min-width:700px){
+  .hero-stage:not(.run) .h-phone{top:3.4cqw}
+  .hero-stage:not(.run) .h-view{top:0}
+  .hero-stage:not(.run) .h-l3{font-size:2.3cqw}
+  .hero-stage:not(.run) .h-lock{top:auto;bottom:6cqw}
+  .hero-stage:not(.run) .h-climb{width:2.2cqw}
+  .hero-stage:not(.run) .h-tag{font-size:1.15cqw;margin-left:1.4cqw}
+}

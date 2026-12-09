@@ -1,0 +1,11 @@
+{
+ "note": "Which Wednesday capture fills which hero slot. 'match' is a pattern on the file name in the qa/store-shots-* folder; 'in' and 'out' are seconds in the recording, 'speed' plays it faster (0.5 to 2). Each slot lasts 1.333 s, so (out - in) / speed should be about 1.333. Pick in so the action (tap, tick, fill, draw, toggle) lands about 0.67 s into the slot, on the beat. A slot with no match keeps its current file.",
+ "slots": {
+  "s1": {"match": "^store-01-home\\.(mov|mp4|png)$", "in": 0.0, "out": 2.0, "speed": 1.5},
+  "s2": {"match": "^store-03-logger\\.(mov|mp4|png)$", "in": 0.0, "out": 1.3333, "speed": 1.0},
+  "s3": {"match": "^store-05-day\\.(mov|mp4|png)$", "in": 0.0, "out": 2.6667, "speed": 2.0},
+  "s4": {"match": "^store-07-body\\.(mov|mp4|png)$", "in": 0.0, "out": 1.3333, "speed": 1.0},
+  "s5": {"match": "^store-08-progress\\.(mov|mp4|png)$", "in": 0.0, "out": 1.3333, "speed": 1.0},
+  "s6": {"match": "^store-10-privacy\\.(mov|mp4|png)$", "in": 0.0, "out": 1.3333, "speed": 1.0}
+ }
+}
