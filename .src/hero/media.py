@@ -153,13 +153,20 @@ def do_clip(sid, src, t_in, t_out, speed=1.0):
               f"{SLOT_SECONDS:.2f} s, so the clip holds its last frame or ends early")
     vf = f"setpts=(PTS-STARTPTS)/{speed},fps=30,scale=780:-2"
     common = ["ffmpeg", "-v", "error", "-y", "-ss", str(t_in), "-t", str(t_out - t_in), "-i", src, "-an",
-              "-map_metadata", "-1"]
+              "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact",
+              "-metadata", "encoder=", "-metadata:s:v:0", "encoder="]   # no encoder tags
     mp4 = os.path.join(OUT, f"{base}.mp4")
     webm = os.path.join(OUT, f"{base}.webm")
     subprocess.run(common + ["-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt",
-                             "yuv420p", "-movflags", "+faststart", mp4], check=True)
+                             "yuv420p", "-bsf:v", "filter_units=remove_types=6", "-movflags", "+faststart", mp4], check=True)
     subprocess.run(common + ["-vf", vf, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1",
                              "-pix_fmt", "yuv420p", webm], check=True)
+    for f in (mp4, webm):                   # remux once more so no encoder name is left in the file
+        tmp = f + ".tmp" + os.path.splitext(f)[1]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-c", "copy", "-map_metadata", "-1",
+                        "-fflags", "+bitexact", "-metadata:s:v:0", "encoder=", "-metadata", "encoder="]
+                       + (["-movflags", "+faststart"] if f.endswith(".mp4") else []) + [tmp], check=True)
+        os.replace(tmp, f)
     poster = os.path.join(OUT, f"{base}-poster.png")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t_in), "-i", src, "-frames:v", "1", poster],
                    check=True)
