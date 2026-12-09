@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static stratastudios.app site into the website repo. Markdown in, HTML out."""
-import html, os, re, shutil, sys
+import html, json, os, re, shutil, sys
 import markdown
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -17,19 +17,26 @@ CLIMB = ('<svg class="climb" viewBox="14 6 92 104" aria-hidden="true" focusable=
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 
+# Pages with the home hero also allow the hero's own script and video, from this site only.
+CSP_HERO = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; "
+            "media-src 'self'; base-uri 'none'; form-action 'none'")
+HERO_CSS = ('\n<link rel="stylesheet" href="/hero/hero.css?v=1">'
+            '\n<noscript><link rel="stylesheet" href="/hero/hero-still.css?v=1"></noscript>')
+APP_STORE = "https://apps.apple.com/app/id6830008471"
+
 FOOT_LINKS = [("Support", "/strata/support"), ("Privacy Policy", "/strata/privacy"),
               ("Consumer Health Data", "/strata/consumer-health-data"),
               ("Terms of Use", "/strata/terms"), ("Security", "/security")]
 
 
-def page(path, title, eyebrow, h1, body, desc):
+def page(path, title, eyebrow, h1, body, desc, hero=""):
     links = "".join(f'<a href="{u}">{html.escape(t)}</a>' for t, u in FOOT_LINKS)
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{CSP_HERO if hero else CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Joshua Antonious">
 <meta name="description" content="{html.escape(desc)}">
@@ -47,11 +54,11 @@ def page(path, title, eyebrow, h1, body, desc):
 <meta property="og:image:alt" content="strata. Train with a purpose.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=2">{HERO_CSS if hero else ""}
 </head>
 <body>
 <header class="top"><a class="brand" href="/" aria-label="Strata Studios home">{CLIMB}<span class="word">strata<span class="dot">.</span></span></a></header>
-<main>
+{hero}<main>
 <p class="eyebrow">{html.escape(eyebrow)}</p>
 <h1>{html.escape(h1)}</h1>
 <div class="rule"></div>
@@ -60,6 +67,55 @@ def page(path, title, eyebrow, h1, body, desc):
 <footer><nav>{links}</nav><p class="mono">STRATA STUDIOS LLC · {html.escape(ADDRESS.upper())}</p></footer>
 </body>
 </html>
+"""
+
+
+def hero():
+    """The home hero: the launch spine as real text, real app screens in a phone, the lockup.
+    Screens and clips come from img/hero/ (see .src/hero/media.py); the words are the locked spine."""
+    m = json.load(open(os.path.join(OUT, "img", "hero", "manifest.json"), encoding="utf-8"))
+    sizes = "(min-width: 960px) 520px, 70vw"
+
+    def pic(base, cls, eager):
+        a = "srcset" if eager else "data-srcset"
+        av = f"/img/hero/{base}-585.avif 585w, /img/hero/{base}-1170.avif 1170w"
+        wp = f"/img/hero/{base}-585.webp 585w, /img/hero/{base}-1170.webp 1170w"
+        src = f'src="/img/hero/{base}-585.webp"' if eager else f'data-src="/img/hero/{base}-585.webp"'
+        return (f'<picture class="{cls}"><source type="image/avif" {a}="{av}" sizes="{sizes}">'
+                f'<img {a}="{wp}" sizes="{sizes}" {src} width="1170" height="2532" alt="" decoding="async"></picture>')
+
+    slots = []
+    for s in m["slots"]:
+        sid, base = s["id"], s["bases"][0]
+        eager = sid == "s1"
+        if s["kind"] == "clip":
+            inner = (pic(base + "-poster", "h-a", eager) +
+                     f'<video muted playsinline preload="none" disablepictureinpicture tabindex="-1">'
+                     f'<source data-src="/img/hero/{base}.webm" type="video/webm">'
+                     f'<source data-src="/img/hero/{base}.mp4" type="video/mp4"></video>')
+        else:
+            inner = pic(base, "h-a", eager)
+            if len(s["bases"]) > 1:
+                inner += pic(s["bases"][1], "h-b", False)
+        slots.append(f'<div class="h-slot h-{sid}"><div class="h-cam">{inner}</div></div>')
+    data = json.dumps({"slots": [{k: s[k] for k in ("id", "kind", "cam", "acts")} for s in m["slots"]]},
+                      separators=(",", ":"))
+    return f"""<section class="hero" aria-label="Strata">
+<div class="hero-stage" data-hero>
+<div class="h-floor" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<div class="h-type">
+<p class="h-ln" id="h-l1"><span class="h-m"><span class="h-t">You don&#8217;t need<br> more motivation.</span></span></p>
+<p class="h-ln h-l2" id="h-l2"><span class="h-m"><span class="h-t">You need a <span class="v">plan</span>.</span></span></p>
+<p class="h-ln h-l3" id="h-l3"><span class="h-m"><span class="h-t">Built for the<br> <span class="v">real days</span>.</span></span></p>
+</div>
+<div class="h-view" aria-hidden="true"><div class="h-phone"><div class="h-body"><div class="h-scr"><div class="h-isl"></div>{"".join(slots)}</div></div></div></div>
+<div class="h-lock">{CLIMB.replace('class="climb"', 'class="h-climb"')}<p class="h-wm" aria-hidden="true"><span class="h-mask"><span class="h-t">strata<span class="h-dot">.</span></span></span></p><p class="h-tag" id="h-l4"><span class="h-mask"><span class="h-t">Train with a purpose.</span></span></p></div>
+<button class="h-pause" type="button" aria-label="Pause"><svg class="h-pz" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="h-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L5.2 1.9A.8.8 0 0 0 4 2.6z"/></svg></button>
+</div>
+<p class="h-cta"><a href="{APP_STORE}">Download on the App Store</a></p>
+<script type="application/json" id="hero-data">{data}</script>
+<script src="/hero/hero.js?v=1"></script>
+</section>
 """
 
 
@@ -90,6 +146,9 @@ for f in ["archivo-latin-400-normal.woff2", "archivo-latin-600-normal.woff2", "a
     shutil.copy(src, os.path.join(OUT, "fonts", f))
 shutil.copy(os.path.join(SRC, "site.css"), os.path.join(OUT, "site.css"))
 shutil.copy(os.path.join(SRC, "favicon.svg"), os.path.join(OUT, "favicon.svg"))
+os.makedirs(os.path.join(OUT, "hero"))
+for f in ["hero.css", "hero-still.css", "hero.js"]:
+    shutil.copy(os.path.join(SRC, "hero", f), os.path.join(OUT, "hero", f))
 
 write("CNAME", "stratastudios.app\n")
 write(".nojekyll", "")
@@ -143,11 +202,12 @@ home = f"""
 <p class="tag">Train with a purpose.</p>
 <ul class="links">{home_links}</ul>
 """
+HERO = hero()
 write("index.html", page("/", "Strata Studios", "STRATA STUDIOS LLC", "Strata Studios", home,
-                         "Strata Studios makes Strata, a strength-training app for iPhone."))
+                         "Strata Studios makes Strata, a strength-training app for iPhone.", hero=HERO))
 write("strata/index.html", page("/strata/", "Strata", "STRATA", "Strata", home.replace(
     "We make Strata, a strength-training app for iPhone.", "A strength-training app for iPhone, by Strata Studios."),
-    "Strata, a strength-training app for iPhone, by Strata Studios."))
+    "Strata, a strength-training app for iPhone, by Strata Studios.", hero=HERO))
 
 nf = '<p class="lead">That page isn\'t here.</p><p><a href="/">Go to the home page</a> or <a href="/strata/support">get support</a>.</p>'
 write("404.html", page("/404", "Page not found · Strata Studios", "STRATA STUDIOS · 404", "Page not found", nf,
