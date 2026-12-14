@@ -24,6 +24,8 @@ FOOT_LINKS = [("Support", "/strata/support"), ("Privacy Policy", "/strata/privac
 
 def page(path, title, eyebrow, h1, body, desc):
     links = "".join(f'<a href="{u}">{html.escape(t)}</a>' for t, u in FOOT_LINKS)
+    # ChatGPT business profile verification (homepage only), added Dec 14, 2026.
+    verify = '<meta name="business-profile-verification" content="a62KRJDtf4asnCbVjb_NhXOilviYKJHeXAjilKE2vlE">\n' if path == "/" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -34,7 +36,7 @@ def page(path, title, eyebrow, h1, body, desc):
 <meta name="author" content="Joshua Antonious">
 <meta name="description" content="{html.escape(desc)}">
 <meta name="color-scheme" content="light dark">
-<title>{html.escape(title)}</title>
+{verify}<title>{html.escape(title)}</title>
 <link rel="canonical" href="https://stratastudios.app{path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strata">
