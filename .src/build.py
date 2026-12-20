@@ -17,6 +17,18 @@ CLIMB = ('<svg class="climb" viewBox="14 6 92 104" aria-hidden="true" focusable=
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 
+# The App Store (Dec 20, 2026). Campaign links: one ct per placement, yymm-channel-asset; PT is Apple's provider token
+# (App Store Connect, Analytics, Campaigns). Until it is filled the links still open the app's page, just without attribution.
+APP_ID = "6830008471"
+PT = ""
+def app_url(ct):
+    q = (f"pt={PT}&" if PT else "") + f"ct={ct}&mt=8"
+    return f"https://apps.apple.com/app/apple-store/id{APP_ID}?{q}"
+# Short links on our own domain (stratastudios.app/<slug>): each opens the App Store page with its own campaign token.
+SHORT = {"get": "2612-site-get", "ig": "2612-ig-story", "fb": "2612-fb-story", "snap": "2612-snap-story"}
+BADGE = ('<a class="badge" href="{u}"><img src="/img/app-store-badge.svg" alt="Download on the App Store" '
+         'width="162" height="54"></a>')
+
 FOOT_LINKS = [("Support", "/strata/support"), ("Privacy Policy", "/strata/privacy"),
               ("Consumer Health Data", "/strata/consumer-health-data"),
               ("Terms of Use", "/strata/terms"), ("Security", "/security")]
@@ -36,6 +48,7 @@ def page(path, title, eyebrow, h1, body, desc):
 <meta name="author" content="Joshua Antonious">
 <meta name="description" content="{html.escape(desc)}">
 <meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
 {verify}<title>{html.escape(title)}</title>
 <link rel="canonical" href="https://stratastudios.app{path}">
 <meta property="og:type" content="website">
@@ -49,7 +62,7 @@ def page(path, title, eyebrow, h1, body, desc):
 <meta property="og:image:alt" content="strata. Train with a purpose.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 </head>
 <body>
 <header class="top"><a class="brand" href="/" aria-label="Strata Studios home">{CLIMB}<span class="word">strata<span class="dot">.</span></span></a></header>
@@ -143,6 +156,7 @@ home_links = "".join(f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in 
 home = f"""
 <p class="lead">We make Strata, a strength-training app for iPhone.</p>
 <p class="tag">Train with a purpose.</p>
+<p class="get">{BADGE.format(u=html.escape(app_url("2612-site-home")))}</p>
 <ul class="links">{home_links}</ul>
 """
 write("index.html", page("/", "Strata Studios", "STRATA STUDIOS LLC", "Strata Studios", home,
@@ -154,4 +168,29 @@ write("strata/index.html", page("/strata/", "Strata", "STRATA", "Strata", home.r
 nf = '<p class="lead">That page isn\'t here.</p><p><a href="/">Go to the home page</a> or <a href="/strata/support">get support</a>.</p>'
 write("404.html", page("/404", "Page not found · Strata Studios", "STRATA STUDIOS · 404", "Page not found", nf,
                        "Page not found."))
+# Short links: an instant redirect to the App Store (no script; the page's policy allows none), with the badge as the
+# fallback if a browser doesn't follow it. Not indexed.
+for slug, ct in SHORT.items():
+    u = html.escape(app_url(ct))
+    write(f"{slug}/index.html", f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="refresh" content="0; url={u}">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="author" content="Joshua Antonious">
+<meta name="color-scheme" content="light dark">
+<title>Strata</title>
+<link rel="canonical" href="https://apps.apple.com/app/id{APP_ID}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css?v=3">
+</head>
+<body>
+<main class="go"><p class="get">{BADGE.format(u=u)}</p></main>
+</body>
+</html>
+""")
 print("built", OUT)

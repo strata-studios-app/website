@@ -49,4 +49,8 @@ footer{padding-top:22px;padding-bottom:40px;border-top:1px solid var(--hair)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:14px}
 footer nav a{font-size:15px;font-weight:600;text-decoration:none}
 footer .mono{font-size:11px;line-height:1.7}
+.get{margin:26px 0 0}
+.badge{display:inline-block;line-height:0}
+.badge img{height:54px;width:auto}
+.go{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:0}
 @media (max-width:480px){body{font-size:16px}.lead{font-size:18px}}
